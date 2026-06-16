@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Shield | Intelligence Dashboard</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap');
+
+body{
+font-family:'Plus Jakarta Sans',sans-serif;
+background-color:#020617;
+}
+
+.custom-glass{
+background:rgba(15,23,42,0.6);
+backdrop-filter:blur(12px);
+border:1px solid rgba(51,65,85,0.5);
+}
+
+.progress-fill{
+transition:width 1.5s cubic-bezier(0.1,0.5,0.2,1);
+}
+</style>
+</head>
+
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden">
+
+<div class="max-w-[1600px] mx-auto p-6 lg:p-10">
+
+<!-- NAVBAR -->
+<nav class="mb-10 flex justify-between items-center border-b border-slate-800 pb-6">
+
+<div class="flex items-center gap-4">
+<div class="bg-emerald-500 p-2 rounded-lg">
+<i class="fas fa-shield-halved text-slate-950 text-xl"></i>
+</div>
+
+<h2 class="text-xl font-extrabold tracking-tighter uppercase italic">
+AI Shield <span class="text-emerald-500">Intelligence</span>
+</h2>
+</div>
+
+<div class="flex items-center gap-6">
+
+<a href="audit.html" class="text-emerald-500 hover:text-emerald-400 font-bold text-xs flex items-center gap-2 transition-all group">
+GO TO AUDIT
+<i class="fas fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+</a>
+
+<div class="flex items-center gap-2 px-3 py-1.5 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
+<span class="h-2 w-2 bg-emerald-500 rounded-full animate-pulse"></span>
+<span class="text-[10px] font-bold text-emerald-500 uppercase tracking-widest">Live Monitoring</span>
+</div>
+
+</div>
+</nav>
+
+<!-- USER INPUT AREA -->
+<div class="mb-10">
+
+<textarea
+id="ideaInput"
+placeholder="Enter your AI system idea..."
+class="w-full p-4 rounded-xl text-black h-32"></textarea>
+
+<button
+onclick="analyzeIdea()"
+class="mt-4 px-6 py-3 bg-emerald-500 rounded-xl font-bold hover:bg-emerald-400 transition-all">
+Analyze Idea
+</button>
+
+</div>
+
+<!-- RESULT DISPLAY -->
+<div id="results" class="space-y-4"></div>
+
+
+<!-- ORIGINAL DASHBOARD CONTENT -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+<main class="lg:col-span-8">
+
+<header class="mb-10">
+<h1 class="text-4xl font-black mb-3 uppercase tracking-tight">
+Audit <span class="text-emerald-500">Framework</span>
+</h1>
+
+<p class="text-slate-400 text-lg max-w-2xl">
+Five-pillar governance model ensuring models are secure, ethical, and legally compliant.
+</p>
+</header>
+
+</main>
+
+</div>
+
+<footer class="mt-20 text-center text-slate-600 text-[10px] uppercase tracking-[0.5em] border-t border-slate-900 pt-10 pb-10">
+AI Shield Security Protocol v2.6.0 | Confidential Dashboard
+</footer>
+
+</div>
+
+<!-- JAVASCRIPT TO CONNECT FASTAPI -->
+<script>
+
+async function analyzeIdea(){
+
+const idea=document.getElementById("ideaInput").value;
+const resultsDiv=document.getElementById("results");
+
+if(!idea){
+resultsDiv.innerHTML="<p class='text-red-500'>Please enter an idea</p>";
+return;
+}
+
+resultsDiv.innerHTML="<p class='text-slate-400'>Analyzing...</p>";
+
+try{
+
+const response=await fetch("http://127.0.0.1:8000/risk-score",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({idea:idea})
+});
+
+const data=await response.json();
+
+let html=`
+<h2 class="text-xl font-bold text-emerald-400">Risk Analysis</h2>
+<ul class="list-disc ml-6 mt-2">
+<li>Bias Risk : ${data.bias_risk}</li>
+<li>Privacy Risk : ${data.privacy_risk}</li>
+<li>Transparency Risk : ${data.transparency_risk}</li>
+<li>Misuse Risk : ${data.misuse_risk}</li>
+<li>Compliance Score : ${data.compliance_score}</li>
+</ul>
+`;
+
+resultsDiv.innerHTML=html;
+
+}catch(error){
+
+console.error(error);
+resultsDiv.innerHTML="<p class='text-red-500'>Error connecting to FastAPI backend</p>";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

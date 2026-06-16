@@ -1,0 +1,44 @@
+# Python cache
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Virtual environments
+venv/
+venv/**
+**/venv/
+**/venv/**
+AI tool/venv/
+AI tool/venv/**
+
+# Secret files
+.env
+.env.local
+**/.env
+**/.env.local
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Frontend dependencies
+node_modules/
+node_modules/**
+**/node_modules/
+**/node_modules/**
+dist/
+build/
+
+# Editor files
+.vscode/
+.idea/
+
+# System files
+.DS_Store
+Thumbs.db
+# Large video files
+*.mp4
+*.mov
+*.avi
+*.mkv
